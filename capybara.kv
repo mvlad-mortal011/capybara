@@ -1,0 +1,609 @@
+<NeedCard@MDCard>:
+    style: 'elevated'
+    orientation: 'vertical'
+    padding: [dp(8), dp(10)]
+    spacing: dp(4)
+    radius: [dp(18)]
+    icon: 'heart'
+    caption: 'Життя'
+    count: 0
+    MDBoxLayout:
+        MDIcon:
+            icon: root.icon
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+        MDLabel:
+            text: str(root.count)
+            font_style: 'Title'
+            halign: 'right'
+            bold: True
+    MDLinearProgressIndicator:
+        value: root.count
+        max: 100
+        size_hint_y: None
+        height: dp(5)
+    MDLabel:
+        text: root.caption
+        font_style: 'Body'
+        halign: 'center'
+        bold: True
+        size_hint_y: None
+        height: dp(20)
+
+<HomeScreen>:
+    Image:
+        source: "assets/bg.png"
+        fit_mode: "cover"
+        pos: root.pos
+        size: root.size
+
+    Image:
+        id: pet
+        source: app.pet_source
+        fit_mode: 'contain'
+        pos_hint: {'center_x': app.pet_x, 'center_y': 0.38}
+        size_hint: (0.42, 0.22)
+
+    Button:
+        background_color: 0, 0, 0, 0
+        pos_hint: {'center_x': app.pet_x, 'center_y': 0.38}
+        size_hint: (0.40, 0.20)
+        on_release: app.pet_click()
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint: (0.92, None)
+        height: dp(162)
+        pos_hint: {'center_x': 0.5, 'top': 0.97}
+        spacing: dp(8)
+
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(8)
+
+            MDCard:
+                padding: [dp(12), dp(4)]
+                style: 'filled'
+                radius: [dp(18)]
+                MDIcon:
+                    icon: 'crown' if app.has_crown else 'paw'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                MDLabel:
+                    text: app.pet_name
+                    font_style: 'Title'
+                    halign: 'center'
+                    bold: True
+
+            MDCard:
+                padding: [dp(10), dp(4)]
+                style: 'filled'
+                radius: [dp(18)]
+                size_hint_x: None
+                width: dp(84)
+                MDIcon:
+                    icon: 'currency-usd'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                MDLabel:
+                    text: str(app.coins)
+                    font_style: 'Title'
+                    halign: 'center' 
+                    bold: True          
+
+            MDCard:
+                padding: [dp(6), dp(4)]
+                style: 'filled'
+                radius: [dp(18)]
+                size_hint_x: None
+                width: dp(52)
+                on_release: app.go_to_shop()
+                MDIcon:
+                    icon: 'cart'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(100)
+            spacing: dp(8)
+
+            NeedCard:
+                caption: 'Енергія'
+                icon: 'lightning-bolt'
+                count: app.energy
+
+            NeedCard:
+                caption: 'Ситість'
+                icon: 'food-apple'
+                count: app.fullness
+
+            NeedCard:
+                caption: 'Щастя'
+                icon: 'heart'
+                count: app.happiness
+
+    MDBoxLayout:
+        orientation: 'horizontal'
+        size_hint: (0.92, None)
+        height: dp(54)
+        pos_hint: {'center_x': 0.5, 'y': 0.12}
+        spacing: dp(8)
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(4), dp(4)]
+            orientation: 'vertical'
+            on_release: app.feed_pet()
+            MDIcon:
+                icon: 'food-apple'
+                pos_hint: {'center_x': 0.5}
+            MDLabel:
+                text: 'Їжа (' + str(app.apples + app.watermelons) + ')'
+                halign: 'center'
+                bold: True
+                font_style: 'Body'
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(4), dp(4)]
+            orientation: 'vertical'
+            on_release: app.go_to_game()
+            MDIcon:
+                icon: 'gamepad-variant'
+                pos_hint: {'center_x': 0.5}
+            MDLabel:
+                text: 'Грати'
+                halign: 'center'
+                bold: True
+                font_style: 'Body'
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(4), dp(4)]
+            orientation: 'vertical'
+            on_release: app.sleep_pet()
+            MDIcon:
+                icon: 'bed'
+                pos_hint: {'center_x': 0.5}
+            MDLabel:
+                text: 'Спати'
+                halign: 'center'
+                bold: True
+                font_style: 'Body'
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint: (0.92, None)
+        height: dp(48)
+        pos_hint: {'center_x': 0.5, 'y': 0.025}
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(12), dp(6)]
+            spacing: dp(6)
+            MDIcon:
+                icon: 'chat-processing-outline'
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                size_hint_x: None
+                width: dp(24)
+            MDLabel:
+                text: app.message
+                font_style: 'Body'
+                halign: 'left'
+                bold: True
+
+<GameScreen>:
+    Image:
+        source: "assets/game_bg.png"
+        fit_mode: "cover"
+        pos: root.pos
+        size: root.size
+
+    MDBoxLayout:
+        orientation: 'horizontal'
+        size_hint: (0.92, None)
+        height: dp(48)
+        pos_hint: {'center_x': 0.5, 'top': 0.97}
+        spacing: dp(8)
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            size_hint_x: None
+            width: dp(115)
+            padding: [dp(10), dp(5)]
+            on_release: app.go_to_home()
+            MDIcon:
+                icon: 'arrow-left'
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            MDLabel:
+                text: 'Додому'
+                font_style: 'Title'
+                halign: 'center'
+                bold: True
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(12), dp(5)]
+            MDIcon:
+                icon: 'currency-usd'
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            MDLabel:
+                text: str(app.coins)
+                font_style: 'Title'
+                halign: 'center'
+                bold: True
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint: (0.92, None)
+        height: dp(76)
+        pos_hint: {'center_x': 0.5, 'top': 0.87}
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(12), dp(8)]
+            orientation: 'vertical'
+            spacing: dp(4)
+            MDLabel:
+                text: 'Де сховане яблуко? 🍎'
+                font_style: 'Title'
+                halign: 'center'
+                bold: True
+            MDLabel:
+                text: root.status_text
+                font_style: 'Body'
+                halign: 'center'
+
+    MDBoxLayout:
+        orientation: 'horizontal'
+        size_hint: (0.92, None)
+        height: dp(135)
+        pos_hint: {'center_x': 0.5, 'center_y': 0.53}
+        spacing: dp(8)
+
+        MDCard:
+            style: 'elevated'
+            radius: [dp(20)]
+            padding: dp(8)
+            on_release: root.choose_box(1)
+            FloatLayout:
+                MDIcon:
+                    icon: root.box1_icon
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.62}
+                    opacity: 1 if not root.box1_img else 0
+                Image:
+                    source: 'assets/apple.png'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.62}
+                    size_hint: (0.75, 0.75)
+                    fit_mode: 'contain'
+                    opacity: 1 if root.box1_img else 0
+                MDLabel:
+                    text: 'Кущ 1'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.16}
+                    halign: 'center'
+                    bold: True
+
+        MDCard:
+            style: 'elevated'
+            radius: [dp(20)]
+            padding: dp(8)
+            on_release: root.choose_box(2)
+            FloatLayout:
+                MDIcon:
+                    icon: root.box2_icon
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.62}
+                    opacity: 1 if not root.box2_img else 0
+                Image:
+                    source: 'assets/apple.png'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.62}
+                    size_hint: (0.75, 0.75)
+                    fit_mode: 'contain'
+                    opacity: 1 if root.box2_img else 0
+                MDLabel:
+                    text: 'Кущ 2'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.16}
+                    halign: 'center'
+                    bold: True
+
+        MDCard:
+            style: 'elevated'
+            radius: [dp(20)]
+            padding: dp(8)
+            on_release: root.choose_box(3)
+            FloatLayout:
+                MDIcon:
+                    icon: root.box3_icon
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.62}
+                    opacity: 1 if not root.box3_img else 0
+                Image:
+                    source: 'assets/apple.png'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.62}
+                    size_hint: (0.75, 0.75)
+                    fit_mode: 'contain'
+                    opacity: 1 if root.box3_img else 0
+                MDLabel:
+                    text: 'Кущ 3'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.16}
+                    halign: 'center'
+                    bold: True
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint: (0.92, None)
+        height: dp(48)
+        pos_hint: {'center_x': 0.5, 'y': 0.22}
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(12), dp(5)]
+            on_release: root.restart_game()
+            MDIcon:
+                icon: 'reload'
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            MDLabel:
+                text: 'Сховати знову'
+                font_style: 'Title'
+                halign: 'center'
+                bold: True
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint: (0.92, None)
+        height: dp(42)
+        pos_hint: {'center_x': 0.5, 'y': 0.08}
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(10), dp(5)]
+            MDLabel:
+                text: '🎁 Нагорода: +20 🪙 (VIP)!' if app.has_crown else '🎁 Нагорода: +10 🪙 та +15 щастя!'
+                font_style: 'Body'
+                halign: 'center'
+                bold: True
+
+<ShopScreen>:
+    Image:
+        source: "assets/game_bg.png"
+        fit_mode: "cover"
+        pos: root.pos
+        size: root.size
+
+    MDBoxLayout:
+        orientation: 'horizontal'
+        size_hint: (0.92, None)
+        height: dp(48)
+        pos_hint: {'center_x': 0.5, 'top': 0.97}
+        spacing: dp(8)
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            size_hint_x: None
+            width: dp(115)
+            padding: [dp(10), dp(5)]
+            on_release: app.go_to_home()
+            MDIcon:
+                icon: 'arrow-left'
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            MDLabel:
+                text: 'Додому'
+                font_style: 'Title'
+                halign: 'center'
+                bold: True
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(12), dp(5)]
+            MDIcon:
+                icon: 'currency-usd'
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            MDLabel:
+                text: str(app.coins)
+                font_style: 'Title'
+                halign: 'center'
+                bold: True
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint: (0.92, None)
+        height: dp(68)
+        pos_hint: {'center_x': 0.5, 'top': 0.88}
+
+        MDCard:
+            style: 'filled'
+            radius: [dp(18)]
+            padding: [dp(12), dp(6)]
+            orientation: 'vertical'
+            spacing: dp(2)
+            MDLabel:
+                text: 'Магазин смаколиків 🛒'
+                font_style: 'Title'
+                halign: 'center'
+                bold: True
+            MDLabel:
+                text: app.shop_message
+                font_style: 'Body'
+                halign: 'center'
+
+    MDScrollView:
+        size_hint: (0.92, 0.68)
+        pos_hint: {'center_x': 0.5, 'y': 0.03}
+        bar_width: 0
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            adaptive_height: True
+            spacing: dp(8)
+
+            MDCard:
+                size_hint_y: None
+                height: dp(76)
+                style: 'elevated'
+                radius: [dp(18)]
+                padding: [dp(10), dp(6)]
+                spacing: dp(8)
+                MDIcon:
+                    icon: 'food-apple'
+                    size_hint_x: None
+                    width: dp(32)
+                    pos_hint: {'center_y': 0.5}
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    spacing: dp(1)
+                    pos_hint: {'center_y': 0.5}
+                    MDLabel:
+                        text: 'Яблучко'
+                        font_style: 'Title'
+                        bold: True
+                    MDLabel:
+                        text: '+20 ситості'
+                        font_style: 'Body'
+                    MDLabel:
+                        text: 'В інвентарі: ' + str(app.apples) + ' шт.'
+                        font_style: 'Body'
+                MDCard:
+                    style: 'filled'
+                    radius: [dp(14)]
+                    size_hint: (None, None)
+                    size: (dp(76), dp(36))
+                    pos_hint: {'center_y': 0.5}
+                    on_release: app.buy_item('apple')
+                    MDLabel:
+                        text: '5 🪙'
+                        halign: 'center'
+                        bold: True
+
+            MDCard:
+                size_hint_y: None
+                height: dp(76)
+                style: 'elevated'
+                radius: [dp(18)]
+                padding: [dp(10), dp(6)]
+                spacing: dp(8)
+                MDIcon:
+                    icon: 'fruit-watermelon'
+                    size_hint_x: None
+                    width: dp(32)
+                    pos_hint: {'center_y': 0.5}
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    spacing: dp(1)
+                    pos_hint: {'center_y': 0.5}
+                    MDLabel:
+                        text: 'Кавунчик'
+                        font_style: 'Title'
+                        bold: True
+                    MDLabel:
+                        text: '+45 ситості, +15 щастя'
+                        font_style: 'Body'
+                    MDLabel:
+                        text: 'В інвентарі: ' + str(app.watermelons) + ' шт.'
+                        font_style: 'Body'
+                MDCard:
+                    style: 'filled'
+                    radius: [dp(14)]
+                    size_hint: (None, None)
+                    size: (dp(76), dp(36))
+                    pos_hint: {'center_y': 0.5}
+                    on_release: app.buy_item('watermelon')
+                    MDLabel:
+                        text: '15 🪙'
+                        halign: 'center'
+                        bold: True
+
+            MDCard:
+                size_hint_y: None
+                height: dp(76)
+                style: 'elevated'
+                radius: [dp(18)]
+                padding: [dp(10), dp(6)]
+                spacing: dp(8)
+                MDIcon:
+                    icon: 'coffee'
+                    size_hint_x: None
+                    width: dp(32)
+                    pos_hint: {'center_y': 0.5}
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    spacing: dp(1)
+                    pos_hint: {'center_y': 0.5}
+                    MDLabel:
+                        text: 'Енергетик'
+                        font_style: 'Title'
+                        bold: True
+                    MDLabel:
+                        text: '+35 енергії (миттєво)'
+                        font_style: 'Body'
+                    MDLabel:
+                        text: 'Підбадьорить капібару'
+                        font_style: 'Body'
+                MDCard:
+                    style: 'filled'
+                    radius: [dp(14)]
+                    size_hint: (None, None)
+                    size: (dp(76), dp(36))
+                    pos_hint: {'center_y': 0.5}
+                    on_release: app.buy_item('energy')
+                    MDLabel:
+                        text: '10 🪙'
+                        halign: 'center'
+                        bold: True
+
+            MDCard:
+                size_hint_y: None
+                height: dp(76)
+                style: 'elevated'
+                radius: [dp(18)]
+                padding: [dp(10), dp(6)]
+                spacing: dp(8)
+                MDIcon:
+                    icon: 'crown'
+                    size_hint_x: None
+                    width: dp(32)
+                    pos_hint: {'center_y': 0.5}
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    spacing: dp(1)
+                    pos_hint: {'center_y': 0.5}
+                    MDLabel:
+                        text: 'Золота Корона'
+                        font_style: 'Title'
+                        bold: True
+                    MDLabel:
+                        text: 'x2 монет у міні-грі'
+                        font_style: 'Body'
+                    MDLabel:
+                        text: 'Куплено!' if app.has_crown else 'Статус VIP'
+                        font_style: 'Body'
+                MDCard:
+                    style: 'filled'
+                    radius: [dp(14)]
+                    size_hint: (None, None)
+                    size: (dp(76), dp(36))
+                    pos_hint: {'center_y': 0.5}
+                    on_release: app.buy_item('crown')
+                    MDLabel:
+                        text: 'Є 👑' if app.has_crown else '50 🪙'
+                        halign: 'center'
+                        bold: True
+
+MDBoxLayout:
+    orientation: 'vertical'
+    ScreenManager:
+        id: screens
+        HomeScreen:
+            name: 'home'
+        GameScreen:
+            name: 'game'
+        ShopScreen:
+            name: 'shop'
