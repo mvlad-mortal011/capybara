@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-capybara"
+version = "1.1.0"
+description = "My Capybara — virtual pet (KivyMD)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "Kivy==2.3.2",
+    "pygame==2.6.1",
+    "kivymd==2.0.0",
+    "pillow",
+    "materialyoucolor",
+    "materialshapes",
+    "pycairo",
+    "asyncgui",
+    "asynckivy",
+    "exceptiongroup",
+    "ffpyplayer",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501"]
+
+[tool.setuptools]
+py-modules = ["main", "pet", "persistence", "sound", "i18n"]

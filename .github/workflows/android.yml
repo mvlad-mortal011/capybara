@@ -1,22 +1,46 @@
-name: Build Android APK
+name: CI
 
 on:
+  push:
+    branches: [main, master]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-24.04
-
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest ruff
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        env:
+          KIVY_AUDIO: silent
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: python -m pytest -q
+      - name: Compile check
+        run: python -m compileall -q main.py pet.py persistence.py sound.py i18n.py
 
+  android:
+    runs-on: ubuntu-24.04
+    needs: test
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v6
         with:
           python-version: '3.14'
-
       - name: Install build tools
         run: |
           sudo apt-get update
@@ -26,10 +50,8 @@ jobs:
           python -m pip install "git+https://github.com/kivy/buildozer.git" \
             legacy-cgi setuptools "cython==0.29.34" meson
           echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
-
       - name: Build debug APK
         run: buildozer -v android debug
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

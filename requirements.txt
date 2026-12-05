@@ -1,0 +1,12 @@
+Kivy==2.3.2
+pygame==2.6.1
+kivymd==2.0.0
+pillow==13.0.0
+materialyoucolor==3.1.0
+materialshapes==0.3
+pycairo==1.29.2
+asyncgui==0.6.3
+asynckivy==0.6.4
+exceptiongroup
+docutils
+ffpyplayer==4.5.4
